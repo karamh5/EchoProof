@@ -10,7 +10,7 @@ headline rather than the flattering one: detection sits at 35 percent, so this
 is a triage layer rather than a release gate. A front door that oversells is a
 front door the numbers inside contradict.
 
-**[EchoProof/README.md](README.md)** puts the measured results in the second
+**[EchoProof/README.md](../README.md)** puts the measured results in the second
 section, above the quickstart and above the architecture. A reader who stops
 after thirty seconds should leave knowing that citation precision is 0.750 and
 that judge-human agreement failed its floor, not just that the thing exists.
