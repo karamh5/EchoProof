@@ -96,7 +96,7 @@ agent to identify the company AND state the purpose of the call. The agent
 does both in one sentence, but claim extraction splits that sentence into two
 claims and the judge evaluates each half against the whole rule, so each half
 is marked a violation of a rule the sentence actually satisfies. If it comes
-up, that is the explanation, and it is written down in LIMITATIONS.md as a
+up, that is the explanation, and it is written down in ../docs/limits.md as a
 structural limit of adjudicating at claim level rather than a bug to be
 tuned away.
 

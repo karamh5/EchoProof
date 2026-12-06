@@ -133,7 +133,7 @@ The reviewed-decision loop in the roadmap is the mechanism for closing the
 remaining distance.
 
 The full per stage measurement set, including where the system is weakest and
-why, is maintained in `LIMITATIONS.md` in the repository. It is written for
+why, is maintained in `limits.md` in the repository. It is written for
 engineers and reviewers rather than for buyers, and it is deliberately complete.
 
 ### Business metrics to validate in pilot

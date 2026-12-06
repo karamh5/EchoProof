@@ -3,8 +3,8 @@
 A pre-deployment compliance assurance layer for enterprise voice AI agents.
 This is the complete PoC as delivered in August 2026.
 
-Start with `POC-BRIEF.md` for what it is and why. Read `ARCHITECTURE.md` for the
-settled design decisions, and `LIMITATIONS.md` for an honest account of what was
+Start with `brief.md` for what it is and why. Read `architecture.md` for the
+settled design decisions, and `limits.md` for an honest account of what was
 measured and where the system is weakest.
 
 ---
@@ -33,7 +33,7 @@ It serves on http://127.0.0.1:8077.
 **Use the interpreter inside `.venv`, not a bare `python`.** The system
 interpreter has no `openai` module, and the failure is misleading: every page
 loads, the availability endpoint reports healthy, and the run fails a few
-seconds after it starts. `presentation/DEMO-RUNBOOK.md` records this and the
+seconds after it starts. `../presentation/runbook.md` records this and the
 other failure modes worth knowing before presenting.
 
 The frontend is prebuilt and served by the Python process. To work on it:

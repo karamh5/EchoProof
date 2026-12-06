@@ -151,7 +151,7 @@ class AdjudicationStack:
         # run, when one exists on disk, so the rig adjudicates at the same
         # point the published numbers were measured at. The calibrated value
         # in the thresholds file exceeds every score observed in a fixture
-        # run and would abstain on everything (LIMITATIONS.md).
+        # run and would abstain on everything (docs/limits.md).
         ceiling = (
             operating_ceiling
             if operating_ceiling is not None

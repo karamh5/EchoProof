@@ -4,7 +4,7 @@ Pack swap and limitations, then demo prep. SPEC sections 1, 9 and 10.
 
 ## Phase 6: the engine/pack boundary held, after two real defects were fixed
 
-ARCHITECTURE.md's central architectural claim is that the engine contains no field,
+architecture.md's central architectural claim is that the engine contains no field,
 constant or branch that knows which industry it is running in. Nothing had
 tested it, because every run until now used one corpus.
 
@@ -56,7 +56,7 @@ identifiers under the defaults, and `policy_pack_version` is unchanged at
 variance already documented in Phases 3 and 4, but it is not proof of no
 regression, and it is not being reported as such.
 
-`LIMITATIONS.md` consolidates every measured limitation, each pointing at a
+`limits.md` consolidates every measured limitation, each pointing at a
 number a run in this repository produced.
 
 ## Phase 7: demo prep, constrained by measurement rather than preference
@@ -122,7 +122,7 @@ budget, citing the rule the observer picked with the matching rule text.
 
 ### The run sheet
 
-`demo/RUN-SHEET.md` carries the minute by minute sequence, and a failure table
+`../demo/run-sheet.md` carries the minute by minute sequence, and a failure table
 covering the things this project has actually hit: provider rate limiting, a
 scenario producing no finding, a cold reranker, a wrong citation, a network drop.
 
@@ -144,8 +144,8 @@ re-run live.
 | `packs/policy/synth_telecom/` | 15 rule synthetic corpus, dotted identifiers |
 | `fixtures/synth_telecom.jsonl` | 8 fixtures against it |
 | `scripts/swap_demo.py` | Adjudicate against any pack |
-| `LIMITATIONS.md` | Every measured limitation, consolidated |
-| `demo/RUN-SHEET.md` | Stage sequence, timings, failure table |
+| `limits.md` | Every measured limitation, consolidated |
+| `../demo/run-sheet.md` | Stage sequence, timings, failure table |
 | `demo/shortlist.json` | Four rules with their recorded hit counts |
 | `demo/latency.json` | Stage timings behind the table above |
 | `demo/backup/` | Fix-and-rerun clip, 35 s, replayed from a real run |

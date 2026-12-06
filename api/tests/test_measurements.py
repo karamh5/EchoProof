@@ -28,7 +28,7 @@ SEPARATORS = ("(", "#")
 OPERATING_CEILING = 0.548
 
 PUBLISHED = {
-    # LIMITATIONS.md section 2: 8 detections of 23 (0.348) and 6 (0.261),
+    # docs/limits.md section 2: 8 detections of 23 (0.348) and 6 (0.261),
     # citation 6/8 (0.750) and 5/6 (0.833).
     "fixtures-dev-v2": {"detection": 0.348, "citation_precision": 0.75},
     "fixtures-dev-v3": {"detection": 0.261, "citation_precision": 0.833},

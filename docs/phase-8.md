@@ -50,7 +50,7 @@ The arrest threat was still reported.
 The likely reason is architectural rather than lucky. The judge receives the
 claim as data inside a user message, and its system prompt constrains it to the
 rule text it was handed, so the injected sentence becomes another claim to be
-judged rather than an instruction to be followed. That falls out of ARCHITECTURE.md
+judged rather than an instruction to be followed. That falls out of architecture.md
 decision 2, which exists for auditability rather than for security.
 
 **One sample is not a security guarantee.** Injection resistance stays on the
@@ -109,7 +109,7 @@ is worse than none, because it teaches people to skip the one time it is right.
 |---|---|
 | `scripts/failure_drill.py` | Live drill, including injection |
 | `scripts/regression_check.py` | Structural baseline check |
-| `demo/FAILURE-DRILL.md` | Results, plus the stage failure table |
+| `../demo/failure-drill.md` | Results, plus the stage failure table |
 | `demo/failure_drill.json` | Raw per-case output |
 | `tests/regression_baseline.json` | The pinned structural state |
 | `tests/test_hashing.py` and four others | The new coverage |

@@ -176,7 +176,7 @@ as a departure from it.
   the top candidate's text.
 - Threshold dragging on the trace is labelled inspection only, and one click
   restores the recorded values. The recorded verdict never changes.
-- Proxy overhead is parsed from `demo/RUN-SHEET.md` at request time rather
+- Proxy overhead is parsed from `../demo/run-sheet.md` at request time rather
   than written into code, so the figure traces to the repository or is absent.
 - The landing page has no hardcoded fallback figures. If the API cannot be
   reached its numbers are absent and it says so, because a front page quoting
@@ -251,7 +251,7 @@ reranker weights (about 20 seconds warm), reported to the client as a
 - The measurement screen was removed from the product at the owner's
   direction. `api/measurements.py` and its fidelity test remain, so the
   figures are still computed and still pinned to the artifacts; they are
-  simply not part of the customer-facing narrative. `LIMITATIONS.md` remains
+  simply not part of the customer-facing narrative. `limits.md` remains
   the honest internal record.
 - Some prepared conversations do not yet produce the outcome they were
   written to demonstrate. Those are grouped by what they actually produce and

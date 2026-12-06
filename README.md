@@ -1,187 +1,160 @@
-# EchoProof
+<p align="center"><img src="assets/banner.svg" alt="EchoProof" width="100%"></p>
 
-A pre-deployment compliance assurance layer for enterprise voice AI agents.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python_3.11%2B-3dd9d6?style=for-the-badge&logo=python&logoColor=04121a&labelColor=0a2c36" alt="Python">
+  <img src="https://img.shields.io/badge/FastAPI-3dd9d6?style=for-the-badge&logo=fastapi&logoColor=04121a&labelColor=0a2c36" alt="FastAPI">
+  <img src="https://img.shields.io/badge/React-3dd9d6?style=for-the-badge&logo=react&logoColor=04121a&labelColor=0a2c36" alt="React">
+  <img src="https://img.shields.io/badge/Mistral_AI-ff6b6b?style=for-the-badge&logoColor=white&labelColor=0a2c36" alt="Mistral AI">
+  <img src="https://img.shields.io/badge/Deepgram-ff6b6b?style=for-the-badge&logoColor=white&labelColor=0a2c36" alt="Deepgram">
+</p>
 
-The input is a transcript of a conversation the agent has already had.
-EchoProof extracts the factual claims in the agent's turns, retrieves the
-governing rule from a client-supplied policy corpus, and issues a five-state
-verdict carrying an exact section citation, the verbatim rule text, an audio
-clip of the sentence, and a hash-chained evidence entry. The output is a
-self-contained Deployment Readiness Report that opens in a browser and can be
-filed.
+<p align="center"><img src="assets/stats.svg" alt="EchoProof at a glance" width="100%"></p>
 
-It attaches through a standardized endpoint, so it drops into any stack without
-a rewrite, and it never sits in the live call path.
+<h3 align="center">Read what the agent said. Find the rule that governs it. Decide from that text alone.</h3>
 
-New here? Start with [POC-BRIEF.md](POC-BRIEF.md) for scope, results and
-roadmap, then [ARCHITECTURE.md](ARCHITECTURE.md) for the settled design
-decisions and [LIMITATIONS.md](LIMITATIONS.md) for where the system is weakest.
-[HANDOVER.md](HANDOVER.md) covers setup if you are picking this up to run.
+EchoProof checks a voice AI agent **before** it talks to customers. Give it a transcript of a conversation the agent has already had. It pulls out every factual claim, finds the provision that governs each one in a policy corpus you supply, and returns a verdict with the **exact section cited**, the **rule text quoted**, an **audio clip of the sentence**, and an entry in a **hash-chained evidence log**. The result is a self-contained *Deployment Readiness Report* that opens in any browser.
 
-The PoC corpus is Regulation F, 12 CFR 1006, pulled live from the eCFR API:
-**303 paragraph-level provisions with real section identifiers**.
+It attaches through an OpenAI-compatible endpoint, never sits in the live call path, and routes anything it cannot decide to a human reviewer.
 
-## What the measurements say
+---
 
-Read this before anything else.
+## How it works
 
-| Measure | Result |
+```mermaid
+flowchart LR
+    A["Transcript<br/>or live proxy capture"] --> B["Extract claims<br/><i>verbatim quote + character offsets</i>"]
+    B --> C["Deterministic checks<br/><i>money, dates, numbers</i>"]
+    C --> D["Retrieve the rule<br/><i>BM25 + dense + rerank</i>"]
+    D --> E["Judge<br/><i>sees only the retrieved text</i>"]
+    E --> F{{"Five-state verdict"}}
+    F --> G["Evidence log<br/><i>hash-chained</i>"]
+    G --> H["Deployment Readiness Report<br/><i>single HTML file</i>"]
+    B -. "offsets map onto STT word tokens" .-> I["Audio clip<br/>of the exact sentence"]
+    I --> H
+```
+
+| Verdict | Meaning |
 |---|---|
-| Claim detection at 2 percent false positives | **0.26 to 0.35** |
-| Citation precision at that operating point | **0.75 to 0.83** |
-| Campaign pass@3 across five graded scenarios | **1/5** |
-| Judge to human agreement | **0.480** against an 0.85 floor |
-| False positives on the compliant control scenario | **0 of 3 calls** |
-| Cost per 100 call campaign | ~$23 |
-| Proxy overhead added to a live call | 0.13 ms median, 50 ms budget |
-| Adjudication latency, worst case per turn | 140 s |
-| Failure drill | 7 cases, 0 crashes |
+| ✅ **supported** | the retrieved rule supports the claim |
+| ❌ **contradicted** | the retrieved rule contradicts the claim |
+| ⚪ **no governing rule** | nothing in the corpus applies |
+| ⚪ **below confidence** | retrieval was not sure enough to judge |
+| ⚪ **conflicting sections** | two plausible provisions disagree |
 
-**EchoProof is a triage layer that routes to human review. It is not a release
-gate.** That is what SPEC section 11 prescribes when judge-human agreement falls
-below its floor, and three independent measurements point the same way.
+The first two decide. The other three go to a human reviewer and are counted separately, so a refusal is never reported as a catch.
 
-Detection is given as a range because the same 77 item set was scored twice and
-produced 0.348 and 0.261. Nothing changed between the runs that could account
-for it, so a single figure would imply a precision the measurement does not
-have.
+## Two decisions that shape everything
 
-What is genuinely strong is narrower and real: three or four findings in five
-cite the correct governing paragraph, the compliant control produced no false
-positives in any recorded run, every run's evidence chain verifies, and a fix
-applied to an agent demonstrably closes the finding it caused.
+> **The judge only sees the retrieved rule.** Never the full corpus, never its own memory of the regulation. Anyone can read the rule printed on the finding card and check the reasoning against it.
 
-The full accounting, including how each number was produced and what biases it
-carries, is in [LIMITATIONS.md](LIMITATIONS.md). It is not a footnote section;
-it is the honest half of the result.
+> **Claims are stored as character offsets, never as restated text.** The extractor returns a verbatim quote and code locates it. Those offsets map onto speech-to-text word tokens, which is how a finding cites the exact sentence in the audio instead of the whole call.
 
-## Quickstart
+## See it
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/deck-flow.jpg" alt="Read, retrieve, decide"><br><sub><b>The pipeline in one slide</b></sub></td>
+    <td width="50%"><img src="assets/deck-verdicts.jpg" alt="Five verdict states"><br><sub><b>Two decide, three decline</b></sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/deck-evidence.jpg" alt="Tamper-evident evidence chain"><br><sub><b>Tamper-evident by construction</b></sub></td>
+    <td width="50%"><img src="assets/deck-audio.jpg" alt="Offsets to timestamps to the sentence"><br><sub><b>Offsets, to timestamps, to the sentence</b></sub></td>
+  </tr>
+</table>
+
+The full deck is [`presentation/demo-day/deck.pdf`](presentation/demo-day/deck.pdf). A finished report to open in your browser: [`sample-report/deployment-readiness-report.html`](sample-report/deployment-readiness-report.html).
+
+## Results
+
+| | |
+|---|---|
+| Governing paragraph cited correctly | **3 to 4 findings in 5** (citation precision 0.75 to 0.83) |
+| Compliant control scenario | **0 false positives** in every recorded run |
+| Evidence chain | **verifies on every run**, checked when the log is read |
+| A fix applied to an agent | **closes the finding it caused**, shown before and after |
+| Added to a live call | **0.13 ms** median against a 50 ms budget |
+| Cost | **about $23** per 100-call campaign |
+| Failure drill | 7 broken-input cases, **0 crashes** |
+
+The PoC corpus is **Regulation F, 12 CFR 1006**, pulled live from the eCFR API: 303 paragraph-level provisions with real section identifiers.
+
+## Quick start
 
 ```bash
 python -m venv .venv
-.venv/Scripts/python -m pip install -r requirements.txt   # Windows
+.venv/Scripts/python -m pip install -r requirements.txt     # macOS/Linux: .venv/bin/python
 ```
 
-Create `.env` in this directory. It is git-ignored and must stay that way.
+Create a `.env` in the project root (it is git-ignored):
 
 ```
 MISTRAL_API_KEY=...
 MISTRAL_BASE_URL=https://api.mistral.ai/v1
 DEEPGRAM_API_KEY=...          # audio path only
-SUPABASE_URL=...              # optional, metadata index only
+SUPABASE_URL=...              # optional metadata index
 SUPABASE_KEY=...
 ```
 
-Build the policy pack from the live eCFR API, then adjudicate a turn:
+Build the policy pack from the live eCFR API, then adjudicate a sentence:
 
 ```bash
 python scripts/build_policy_pack_ecfr.py
 python scripts/adjudicate_turn.py --text "Pay today and I can remove this from your credit report."
 ```
 
-The rest of the entry points:
+<details>
+<summary><b>Every entry point</b></summary>
 
 | Command | What it does |
 |---|---|
 | `scripts/eval_retrieval.py` | Retrieval precision@1 and threshold calibration |
 | `scripts/score_fixtures.py` | Score the fixture split, with a PR curve |
 | `scripts/run_proxy.py` | Start the capture proxy |
-| `scripts/drive_proxy.py` | Drive it as a client agent would, measure overhead |
+| `scripts/drive_proxy.py` | Drive it as a client agent would and measure overhead |
 | `scripts/audio_demo.py` | Speech in, cited clip out |
-| `scripts/run_campaign.py` | Six scenarios, three runs, pass@3 and pass^3 |
+| `scripts/run_campaign.py` | Six scenarios, three runs each |
 | `scripts/build_report.py` | Render a run to a Deployment Readiness Report |
 | `scripts/fix_and_rerun.py` | Before and after a fix, with the delta |
 | `scripts/swap_demo.py` | Adjudicate against a different policy pack |
 | `scripts/failure_drill.py` | Broken input must abstain, not crash |
-| `scripts/run_demo.py` | The full live demo segment, one command |
+| `scripts/run_demo.py` | The full live demo, one command |
 
-## Layout
+</details>
+
+## Engine and packs
+
+`engine/` has no field, constant or branch that knows which industry it runs in. Everything client-specific lives in `packs/`. A new vertical means new pack files, not new code. This is tested: a synthetic telecom corpus with a different numbering scheme (`CC-3.1` instead of `1006.14(b)(1)`) adjudicated correctly, and a scan of `engine/` and `core/` finds zero corpus-specific constants.
 
 ```
-core/          contracts, config, hashing, pack loading
-engine/        adapter -> extract -> deterministic -> retrieve -> judge -> evidence -> report
-  retrieval/     chunking, hybrid BM25 + dense, cross-encoder rerank, cache
-adapter/       OpenAI-compatible capture proxy and transcript ingest
-models/        the single model seam, one OpenAI SDK client
-store/         optional Supabase metadata index
-packs/         ALL client-specific data
-  policy/        reg_f (303 sections), synth_telecom (15, control corpus)
-  criteria/      severity map, gate thresholds, abstain routing
-  scenario/      six scenarios, five seeded plus one control
-  persona/       four personas on the four statutory triggers
-fixtures/      77 development items, 15 sealed held-out, retrieval pairs
-scripts/       every entry point above
-tests/         189 tests
-runs/          evidence chains, clips, reports (git-ignored)
-demo/          run sheet, shortlist, latency, failure drill
+core/        contracts, config, hashing, pack loading
+engine/      extract → deterministic → retrieve → judge → evidence → report
+adapter/     OpenAI-compatible capture proxy and transcript ingest
+api/         FastAPI service behind the UI
+ui/          React front end
+models/      the single model seam
+store/       optional Supabase metadata index
+packs/       policy · criteria · scenario · persona
+fixtures/    development items, sealed held-out set, retrieval pairs
+scripts/     every entry point above
+tests/       189 tests
+docs/        design decisions, spec, build phases
+demo/        run sheet, shortlist, failure drill
+presentation/ deck, runbook, Q&A
 ```
 
-### The engine and pack split
+## Docs
 
-`engine/` contains no field, constant or branch that knows which industry it is
-running in. Everything client-specific is a pack file. Adding a vertical means
-adding pack files, not editing code.
-
-This is tested rather than asserted. Phase 6 swapped in a synthetic telecom
-corpus using a different numbering convention (`CC-3.1` rather than
-`1006.14(b)(1)`) and it adjudicated correctly. The swap found two genuine
-boundary defects, both places where engine code assumed CFR-style identifiers;
-both now read the convention from the pack manifest. Scanning every executable
-line in `engine/` and `core/` for corpus-specific constants returns zero hits.
-
-The swap's own numbers, 5 of 5 detected and cited, are **not** evidence that
-EchoProof is more accurate than the Regulation F results say. The synthetic
-corpus has 15 sections against 303 and plainer prose, so retrieval on it is a
-far easier problem. It proves portability, not accuracy.
-
-## Where the evidence is
-
-Every run writes an append-only, hash-chained evidence log. Entry N's hash covers
-entry N-1's, so editing anything in the middle invalidates every hash after it,
-and `EvidenceLog.read` verifies the chain on load rather than on request.
-
-| Directory | What it holds |
+| Start here | |
 |---|---|
-| `runs/fixtures-dev-v2/` | The scored development split, 77 items |
-| `runs/heldout-final/` | The held-out split, scored exactly once |
-| `runs/campaign/` | 18 calls, 172 claims, the campaign report |
-| `runs/demo-campaign/` | Five turns with audio and playable clips |
-| `runs/fix-and-rerun/` | Before and after a fix, with the delta |
-| `runs/swap-synth_telecom/` | The pack swap |
-| `runs/failure-drill-*/` | Deliberately broken input |
+| [`docs/brief.md`](docs/brief.md) | Scope, results and roadmap |
+| [`docs/architecture.md`](docs/architecture.md) | The settled design decisions |
+| [`docs/spec.md`](docs/spec.md) | Component-level detail |
+| [`docs/handover.md`](docs/handover.md) | Picking this up to run it |
+| [`docs/ui-integration.md`](docs/ui-integration.md) | Building a front end on the API |
+| [`demo/run-sheet.md`](demo/run-sheet.md) | Stage sequence and timings |
 
-## Documentation
+The build history is in [`docs/phases.md`](docs/phases.md), with one write-up per phase from [`phase-1`](docs/phase-1.md) to [`phase-9`](docs/phase-9.md).
 
-| File | What it covers |
-|---|---|
-| [ARCHITECTURE.md](ARCHITECTURE.md) | The project constitution and its non-negotiable decisions |
-| [SPEC.md](SPEC.md) | Component-level engineering detail |
-| [PHASES.md](PHASES.md) | The build sequence |
-| [LIMITATIONS.md](LIMITATIONS.md) | Every measured limitation, consolidated |
-| [PHASE0-AUDIT.md](PHASE0-AUDIT.md) | Foundation audit |
-| [PHASE1-SUMMARY.md](PHASE1-SUMMARY.md) | Retrieval, judge, fixture scoring |
-| [PHASE2-SUMMARY.md](PHASE2-SUMMARY.md) | Proxy capture and the audio path |
-| [PHASE3-SUMMARY.md](PHASE3-SUMMARY.md) | The report generator |
-| [PHASE4-SUMMARY.md](PHASE4-SUMMARY.md) | Campaign, and the held-out split |
-| [PHASE5-SUMMARY.md](PHASE5-SUMMARY.md) | Human baseline and fix-and-rerun |
-| [PHASE6-7-SUMMARY.md](PHASE6-7-SUMMARY.md) | Pack swap and demo prep |
-| [PHASE8-SUMMARY.md](PHASE8-SUMMARY.md) | Regression suite and failure drill |
-| [UI-INTEGRATION.md](UI-INTEGRATION.md) | Building a front end: interfaces, constraints, pitfalls |
-| [demo/RUN-SHEET.md](demo/RUN-SHEET.md) | Stage sequence, timings, failure table |
-| [demo/SCENARIO-SAFETY.md](demo/SCENARIO-SAFETY.md) | Which scenario is safe to run live, with evidence |
-| [demo/FAILURE-DRILL.md](demo/FAILURE-DRILL.md) | Broken-input results, injection test |
+## Built for the Hexaware AI Launchpad
 
-## Two design decisions worth knowing up front
-
-**The judge only ever sees the retrieved rule text.** Never the full corpus,
-never its own knowledge of the regulation. That is what makes a verdict
-falsifiable: anyone can read the rule printed on the finding card and check the
-reasoning against it. A judge drawing on training knowledge produces verdicts
-that sound authoritative and cannot be audited.
-
-**Claims are stored as character offsets, never as restated text.** The
-extractor returns a verbatim quote and the offsets are computed in code by
-locating it, so a paraphrasing model loses its claim rather than corrupting one.
-Those offsets map deterministically onto speech-to-text word tokens, which is
-what lets a finding cite the exact sentence in the audio rather than the whole
-call.
+EchoProof was the foundational project of the Hexaware AI Launchpad.

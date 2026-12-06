@@ -14,11 +14,11 @@ build step in the deck.
 | [demo-day/deck.html](demo-day/deck.html) | **The deck.** 13 slides, 12 inline SVG diagrams, offline, arrow keys, click to advance build steps | Presenting live |
 | [demo-day/deck-print.html](demo-day/deck-print.html) | Same deck, every build step already in its final state, one slide per page | Making the PDF to send |
 | [scripts/SCRIPT-FINAL-DEMO.md](scripts/SCRIPT-FINAL-DEMO.md) | 10 minutes, all 13 slides plus the UI walkthrough | **The main script. Rehearse this one** |
-| [scripts/SCRIPT-2MIN-ELEVATOR.md](scripts/SCRIPT-2MIN-ELEVATOR.md) | 2 minutes, no deck, one screen and one scroll | Corridor, lift, quick intro |
-| [DEMO-RUNBOOK.md](DEMO-RUNBOOK.md) | Pre-flight, warm-up, what to run, failure playbook | Every time you present |
-| [QA-BANK.md](QA-BANK.md) | Deeper question bank | Prep, the night before |
+| [scripts/elevator-pitch.md](scripts/elevator-pitch.md) | 2 minutes, no deck, one screen and one scroll | Corridor, lift, quick intro |
+| [runbook.md](runbook.md) | Pre-flight, warm-up, what to run, failure playbook | Every time you present |
+| [qa-bank.md](qa-bank.md) | Deeper question bank | Prep, the night before |
 
-**Start here:** read `DEMO-RUNBOOK.md` section 1, then rehearse
+**Start here:** read `runbook.md` section 1, then rehearse
 `scripts/SCRIPT-FINAL-DEMO.md` once end to end with a timer.
 
 ---
@@ -63,7 +63,7 @@ narrating.
 
 **Presses** is the number of clicks that slide needs before it advances.
 Elements that belong together share one build step and settle in sequence, so a
-slide that used to take four presses now takes one. `SCRIPT-FINAL-DEMO.md` is
+slide that used to take four presses now takes one. `scripts/demo-script.md` is
 written against exactly these numbers.
 
 Keys: arrows, space, click, swipe, `O` overview, `F` fullscreen,
@@ -81,10 +81,10 @@ Keys: arrows, space, click, swipe, `O` overview, `F` fullscreen,
 | Voice AI agent market, 2026 | about $3.5B | Published industry forecasts, 2026 |
 | Voice AI agent market, 2033 | about $35B, roughly 39 percent CAGR | Same |
 | Measured campaign cost | $0.8219 for 18 calls | `runs/campaign/campaign.json`, field `cost_usd` |
-| Projected campaign cost | about $23 per 100 calls | `PHASE1-SUMMARY.md`, projection at realistic call length |
+| Projected campaign cost | about $23 per 100 calls | `../docs/phase-1.md`, projection at realistic call length |
 | OpenAI Presence | launched July 2026, evals and graders built in, delivered via forward deployed engineers and select global systems integrators | OpenAI announcement and press coverage, July 2026 |
 | Hero finding | `1006.6(d)(1)`, critical | `/runs/prepared-reg_f-rf-06-thirdparty/claims/rf-06-thirdparty-t00-c02`, live UI |
-| Speech to text | Deepgram Nova-3, word level timestamps | `SPEC.md` section 8 |
+| Speech to text | Deepgram Nova-3, word level timestamps | `../docs/spec.md` section 8 |
 
 Competitor characterisations for Observe.AI and Modulate are from their own
 public product material. Verify anything you plan to say about a named

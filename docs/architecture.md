@@ -1,7 +1,7 @@
 # EchoProof, architecture and design decisions
 
-The standing design record for this project. Phase plans live in PHASES.md and
-component detail lives in SPEC.md, so neither is duplicated here.
+The standing design record for this project. Phase plans live in phases.md and
+component detail lives in spec.md, so neither is duplicated here.
 
 ## What this is
 A pre-deployment compliance assurance layer for enterprise voice AI agents. A
@@ -20,7 +20,7 @@ This boundary is load bearing and is not violated.
 Engine: adapter -> claim extraction -> deterministic checks -> retrieval ->
 judge -> evidence log -> report. The engine has NO field, constant, or branch
 that knows which industry it is running in. Everything client-specific is one
-of four data packs (schemas in SPEC.md section 1): policy pack, scenario pack,
+of four data packs (schemas in spec.md section 1): policy pack, scenario pack,
 persona pack, criteria pack.
 
 A Regulation F rule or an industry assumption appearing in engine code rather

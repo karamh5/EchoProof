@@ -114,7 +114,7 @@ be standing in front of a red finding trying to explain that it is correct
 behaviour from a component that is wrong.
 
 If it comes up unprompted, the answer is in
-[QA-BANK.md](QA-BANK.md) under "What is broken that you have not mentioned".
+[qa-bank.md](qa-bank.md) under "What is broken that you have not mentioned".
 It is a disclosed structural limitation, not a bug.
 
 ### The abstention conversations, unless asked deliberately

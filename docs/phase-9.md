@@ -48,12 +48,12 @@ numbers.
 
 ## Scope note
 
-The brief lists slides and dry runs alongside this part of the timeline. PHASES.md
+The brief lists slides and dry runs alongside this part of the timeline. phases.md
 Phase 9 names exactly two deliverables and neither is a deck, so building one
-would be scope expansion past the phase. `demo/RUN-SHEET.md` already carries the
+would be scope expansion past the phase. `../demo/run-sheet.md` already carries the
 narrative a deck would present, with measured timings and a failure table.
 
-## Secret scan, the ARCHITECTURE.md pre-push gate
+## Secret scan, the architecture.md pre-push gate
 
 gitleaks 8.30.1 installed via winget on request. Three scans were run.
 

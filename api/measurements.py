@@ -34,7 +34,7 @@ from api.runsvc import RunService
 
 AGREEMENT_PATH = PROJECT_ROOT / "labels" / "agreement.json"
 LATENCY_PATH = PROJECT_ROOT / "demo" / "latency.json"
-RUN_SHEET_PATH = PROJECT_ROOT / "demo" / "RUN-SHEET.md"
+RUN_SHEET_PATH = PROJECT_ROOT / "demo" / "run-sheet.md"
 CAMPAIGN_RUN = "campaign"
 FIXTURE_RUNS = ("fixtures-dev-v2", "fixtures-dev-v3")
 
@@ -194,7 +194,7 @@ def assemble(service: RunService) -> dict[str, Any]:
 
     out["proxy_overhead"] = {
         "documented_median_ms": proxy_overhead_documented(),
-        "source": "demo/RUN-SHEET.md",
+        "source": "demo/run-sheet.md",
         "note": "Measured in Phase 2 by driving the proxy as a client would. "
         "The live /metrics endpoint reports current samples when the proxy "
         "has carried traffic in this session.",
