@@ -1,9 +1,9 @@
 <p align="center"><img src="assets/banner.svg" alt="ECHOPROOF" width="100%"></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3dd9d6?style=for-the-badge&logo=python&logoColor=0b0d10&labelColor=14181d" alt="Python">
-  <img src="https://img.shields.io/badge/FastAPI-3dd9d6?style=for-the-badge&logo=fastapi&logoColor=0b0d10&labelColor=14181d" alt="FastAPI">
-  <img src="https://img.shields.io/badge/React-3dd9d6?style=for-the-badge&logo=react&logoColor=0b0d10&labelColor=14181d" alt="React">
+  <img src="https://img.shields.io/badge/Python-3dd9d6?style=for-the-badge&logo=python&logoColor=white&labelColor=14181d" alt="Python">
+  <img src="https://img.shields.io/badge/FastAPI-3dd9d6?style=for-the-badge&logo=fastapi&logoColor=white&labelColor=14181d" alt="FastAPI">
+  <img src="https://img.shields.io/badge/React-3dd9d6?style=for-the-badge&logo=react&logoColor=white&labelColor=14181d" alt="React">
   <img src="https://img.shields.io/badge/MIT-3dd9d6?style=for-the-badge&labelColor=14181d" alt="MIT">
 </p>
 
